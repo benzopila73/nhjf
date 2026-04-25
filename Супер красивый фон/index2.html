@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Волнистый фон — псевдоэлементом</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            padding: 20px;
+        }
+
+        /* ОСНОВНОЙ БЛОК С ВОЛНАМИ */
+        .wavy-block {
+            position: relative;
+            max-width: 1000px;
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 0px;
+            overflow: hidden;
+            box-shadow: 0 25px 40px rgba(0,0,0,0.3);
+            z-index: 1;
+        }
+
+        /* Контент внутри блока */
+        .content {
+            position: relative;
+            z-index: 2;
+            padding: 80px 40px 120px 40px;
+            text-align: center;
+            color: white;
+        }
+
+        .content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .content p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        /* ВОЛНА СНИЗУ */
+        .wavy-block::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background: #0f172a; /* Цвет фона следующего блока (или body) */
+            border-radius: 1020% 100% 0 0;
+            z-index: 1;
+        }
+
+        /* ВОЛНА СВЕРХУ (опционально — раскомментируй, если нужна) */
+        /* 
+        .wavy-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background: #0f172a;
+            border-radius: 0 0 100% 100%;
+            z-index: 1;
+        }
+        */
+
+        /* Если нужен блок под волной, чтобы было видно переход */
+        .next-block {
+            background: #0f172a;
+            padding: 60px 40px;
+            margin-top: -1px;
+            border-radius: 0 0 32px 32px;
+            text-align: center;
+            color: white;
+        }
+
+        .next-block h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div style="max-width: 1000px; width: 100%;">
+        <div class="wavy-block">
+            <div class="content">
+                <h1>Волна через псевдоэлемент 🌊</h1>
+                <p>Самый простой способ — используем border-radius: 100% 100% 0 0<br>
+                Работает во всех браузерах, идеально гладкие края</p>
+            </div>
+        </div>
+        
+        <!-- Блок, который идёт после волны (волна плавно переходит в него) -->
+        <div class="next-block">
+            <h2>Волна плавно переходит сюда</h2>
+            <p>Цвет волны совпадает с фоном этого блока</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>2026pro+++ | Премиум шрифт и фон</title>
+  <!-- Подключение лучших шрифтов: Inter (современный гротеск) + JetBrains Mono (моно) + Orbiter (футуристичный) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* САМЫЙ ЛУЧШИЙ ФОН 2026PRO+++ : многослойный динамичный градиент с шумовой текстурой и геометрией */
+      background: radial-gradient(circle at 20% 30%, #0b0f1c 5%, #03050b 70%),
+                  linear-gradient(135deg, #1a1f2f 0%, #0a0d1a 45%, #050814 100%);
+      background-blend-mode: overlay;
+      position: relative;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      padding: 1.5rem;
+      isolation: isolate;
+    }
+
+    /* Псевдоэлемент для сложного фонового эффекта: сетка + градиентные пятна */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: 
+        /* Технологичная сетка */
+        repeating-linear-gradient(0deg, rgba(100, 150, 255, 0.07) 0px, rgba(100, 150, 255, 0.07) 1px, transparent 1px, transparent 40px),
+        repeating-linear-gradient(90deg, rgba(100, 150, 255, 0.07) 0px, rgba(100, 150, 255, 0.07) 1px, transparent 1px, transparent 40px),
+        /* Цветные акцентные пятна */
+        radial-gradient(ellipse at 80% 20%, rgba(0, 180, 255, 0.12) 0%, transparent 55%),
+        radial-gradient(ellipse at 10% 80%, rgba(160, 80, 255, 0.15) 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.02) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Основной контейнер с неоморфизмом и стеклянным эффектом */
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 850px;
+      background: rgba(8, 12, 24, 0.65);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-radius: 4rem 2rem 4rem 2rem;
+      padding: 3.5rem 3rem;
+      box-shadow: 
+        0 30px 50px rgba(0, 0, 0, 0.7),
+        0 0 0 1px rgba(255, 255, 255, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        0 0 80px -10px rgba(0, 160, 255, 0.25);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      gap: 2.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .container:hover {
+      box-shadow: 
+        0 35px 65px rgba(0, 0, 0, 0.8),
+        0 0 0 1px rgba(255, 255, 255, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        0 0 120px -5px rgba(0, 200, 255, 0.4);
+    }
+
+    /* Бейдж 2026pro+++ */
+    .badge {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .pro-tag {
+      font-family: 'Orbitron', 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 3.2rem;
+      letter-spacing: 0.15em;
+      background: linear-gradient(135deg, #b3e0ff 0%, #6db3ff 35%, #4a8cff 70%, #c084fc 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 25px rgba(0, 160, 255, 0.5);
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.8));
+line-height: 1.1;
+      display: inline-block;
+    }
+
+    .year-badge {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 3rem;
+      padding: 0.7rem 2rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+      font-size: 1.3rem;
+      color: #bdd3ff;
+      letter-spacing: 0.4em;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.08), transparent 70%);
+    }
+
+    /* Заголовок с лучшим шрифтом */
+    .main-title {
+      font-family: 'Orbitron', 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: clamp(3rem, 10vw, 5.5rem);
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #ffffff 0%, #d0e2ff 40%, #98b9ff 80%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: 0.08em;
+      line-height: 1;
+      margin-bottom: 0.3rem;
+      text-shadow: 0 0 35px rgba(0, 160, 255, 0.6), 0 10px 20px rgba(0,0,0,0.7);
+      filter: drop-shadow(0 15px 15px #00000050);
+      word-break: break-word;
+    }
+
+    .subtitle {
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 1.25rem;
+      color: #9bb5e6;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .subtitle::before {
+      content: "";
+      display: block;
+      width: 50px;
+      height: 2px;
+      background: linear-gradient(90deg, #4a8cff, #c084fc);
+      border-radius: 4px;
+    }
+
+    /* Карточка с демонстрацией шрифтов */
+    .font-showcase {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.8rem;
+      margin-top: 0.8rem;
+    }
+
+    .font-card {
+      background: rgba(10, 15, 27, 0.55);
+      backdrop-filter: blur(15px);
+      border-radius: 2rem;
+      padding: 1.8rem 1.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 15px 25px -8px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(255,255,255,0.03);
+      transition: transform 0.3s ease, border-color 0.2s;
+    }
+
+    .font-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(100, 180, 255, 0.3);
+      box-shadow: 0 25px 35px -12px rgba(0,160,255,0.3);
+    }
+
+    .font-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: #6b85b0;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .font-sample {
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+
+    .inter-sample {
+      font-family: 'Inter', sans-serif;
+      color: #eef5ff;
+      font-weight: 600;
+    }
+
+    .orbitron-sample {
+      font-family: 'Orbitron', sans-serif;
+      color: #c7e0ff;
+      text-shadow: 0 0 15px #2f6bff;
+      font-weight: 700;
+    }
+
+    .mono-sample {
+      font-family: 'JetBrains Mono', monospace;
+      color: #cfdbff;
+      font-weight: 500;
+    }
+
+    .font-desc {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      color: #7f95bf;
+      font-weight: 400;
+    }
+
+    /* Кнопка в стиле 2026pro */
+    .cta-button {
+      background: rgba(20, 30, 50, 0.7);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(80, 150, 255, 0.35);
+      border-radius: 4rem;
+      padding: 1rem 2.8rem;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: 0.2em;
+      color: #d6e6ff;
+      background: linear-gradient(135deg, rgba(20,40,70,0.7) 0%, rgba(15,25,45,0.7) 100%);
+      box-shadow: 0 10px 25px -5px rgba(0,120,255,0.3), 0 0 0 1px rgba(255,255,255,0.1);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+
+text-transform: uppercase;
+      width: fit-content;
+      margin-top: 0.5rem;
+    }
+
+    .cta-button:hover {
+      background: rgba(30, 45, 75, 0.8);
+      border-color: rgba(140, 190, 255, 0.7);
+      box-shadow: 0 15px 35px -5px #0055ff80, 0 0 0 1px #ffffff20;
+      color: white;
+      transform: scale(1.03);
+      letter-spacing: 0.23em;
+    }
+
+    /* Дополнительный декоративный элемент */
+    .footer-note {
+      display: flex;
+      justify-content: flex-end;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: #4f6390;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 1.8rem;
+      margin-top: 0.3rem;
+      letter-spacing: 0.1em;
+    }
+
+    @media (max-width: 550px) {
+      .container {
+        padding: 2rem 1.5rem;
+      }
+      .pro-tag {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="badge">
+      <span class="pro-tag">PRO+++</span>
+      <span class="year-badge">/// 2026</span>
+    </div>
+    
+    <div>
+      <h1 class="main-title">Ultimate<br>Display</h1>
+      <div class="subtitle">
+        <span>Next Gen Font System</span>
+      </div>
+    </div>
+
+    <!-- Витрина шрифтов: лучшие комбинации -->
+    <div class="font-showcase">
+      <div class="font-card">
+        <span class="font-label">Основной / Inter</span>
+        <div class="font-sample inter-sample">Agile 2026</div>
+        <div class="font-desc">Чистый гротеск • максимальная читаемость</div>
+      </div>
+      <div class="font-card">
+        <span class="font-label">Акцентный / Orbitron</span>
+        <div class="font-sample orbitron-sample">FUTURE</div>
+        <div class="font-desc">Геометричный • футуристичный стиль</div>
+      </div>
+      <div class="font-card">
+        <span class="font-label">Моно / JetBrains</span>
+        <div class="font-sample mono-sample">console.log</div>
+        <div class="font-desc">Код & технические данные</div>
+      </div>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <button class="cta-button">
+        <span>✨</span> ACTIVATE <span>✨</span>
+      </button>
+      <div class="footer-note">
+        <span>v.2026.pro+++</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

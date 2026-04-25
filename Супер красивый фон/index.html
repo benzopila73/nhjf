@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анимированные волны — рабочий вариант</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a1a;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: system-ui, 'Segoe UI', sans-serif;
+        }
+
+        .hero {
+            position: relative;
+            width: 90%;
+            max-width: 1100px;
+            height: 500px;
+            background: linear-gradient(135deg, #1e2a5e, #2d1b4e);
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 25px 40px rgba(0,0,0,0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        canvas {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <div class="hero-content">
+        <h1>Анимированные волны 🌊 </h1>
+        <p>Работает без jQuery — чистый JavaScript</p>
+    </div>
+    <canvas id="waveCanvas"></canvas>
+</div>
+
+<script>
+    // Ждём загрузки страницы
+    window.addEventListener('load', function() {
+        const canvas = document.getElementById('waveCanvas');
+        const container = document.querySelector('.hero');
+        
+        let width = container.clientWidth;
+        let height = 120; // высота волны
+        let offset = 0;
+        
+        canvas.width = width;
+        canvas.height = height;
+        canvas.style.bottom = '0';
+        
+        const ctx = canvas.getContext('2d');
+        
+        // Параметры волны
+        let amplitude = 25;      // высота волны
+        let frequency = 0.02;    // частота (чем меньше, тем волна шире)
+        let speed = 0.05;        // скорость движения
+        
+        function drawWave() {
+            // Очищаем canvas
+            ctx.clearRect(0, 0, width, height);
+            
+            // Рисуем волну
+            ctx.beginPath();
+            
+            for (let x = 0; x <= width; x++) {
+                // Формула синусоиды
+                let y = height / 2 + 
+                        amplitude * Math.sin((x * frequency) + offset);
+                
+                if (x === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+            }
+            
+            // Замыкаем путь и заливаем
+            ctx.lineTo(width, height);
+            ctx.lineTo(0, height);
+            ctx.closePath();
+            
+            // Градиент для волны (красивый полупрозрачный)
+            const gradient = ctx.createLinearGradient(0, 0, 0, height);
+            gradient.addColorStop(0, 'rgba(255, 255, 255, 0.5)');
+            gradient.addColorStop(1, 'rgba(255, 255, 255, 0.1)');
+            ctx.fillStyle = gradient;
+            ctx.fill();
+            
+            // Рисуем вторую волну для глубины (опционально)
+            ctx.beginPath();
+            for (let x = 0; x <= width; x++) {
+                let y2 = height / 2 + 15 + 
+                        (amplitude - 10) * Math.sin((x * 0.025) + offset * 1.3);
+                if (x === 0) {
+                    ctx.moveTo(x, y2);
+                } else {
+                    ctx.lineTo(x, y2);
+                }
+            }
+            ctx.lineTo(width, height);
+ctx.lineTo(0, height);
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
+            ctx.fill();
+            
+            // Сдвигаем фазу для анимации
+            offset += speed;
+            
+            requestAnimationFrame(drawWave);
+        }
+        
+        // Запускаем анимацию
+        drawWave();
+        
+        // Перерисовываем при изменении размера окна
+        window.addEventListener('resize', function() {
+            width = container.clientWidth;
+            canvas.width = width;
+            canvas.height = height;
+        });
+    });
+</script>
+
+</body>
+</html>
